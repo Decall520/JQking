@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+assets/*-source.jpg
+assets/*.b64
+preview-*.png
+cutout-preview.png
+remove_bg.py
+analyze_cutout.py

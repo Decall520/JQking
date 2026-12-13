@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251c">
+<meta name="description" content="JQking Winter Atelier — a golden Christmas tree with full-body cutout ornaments.">
+<title>JQking · Merry Christmas</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1c15;--pine:#173b2a;--pine2:#244b35;--gold:#e6c78e;--gold2:#f8e7bd;--muted:#c5b99e;--line:#e6c78e40}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#f5e8ce;font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 25%,#254a34 0,#122a1e 42%,#081710 100%)}
+button,input{font:inherit}
+button{cursor:pointer}
+.page{max-width:1420px;min-height:100svh;margin:auto;padding:22px clamp(18px,4vw,58px) 18px;position:relative;isolation:isolate}
+.page:before,.page:after{content:"";position:fixed;z-index:-1;pointer-events:none;width:280px;height:280px;border-radius:50%;filter:blur(75px);opacity:.14;background:#d6b06d}
+.page:before{left:-150px;top:35%}.page:after{right:-160px;bottom:4%;background:#6b9b72}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 16px}
+.brand{font:italic 36px Georgia,serif;letter-spacing:-1.7px;color:var(--gold2);text-shadow:0 0 22px #e6c78e35}
+.brand span{font:normal 14px Georgia;color:var(--gold)}
+.edition{text-align:right;font:11px/1.7 Georgia,serif;letter-spacing:.22em;color:#d4bd8d}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,.75fr);gap:clamp(20px,4vw,64px);align-items:center;padding:18px 0 22px}
+.scene{position:relative;min-width:0}
+#tree{display:block;width:100%;height:min(78svh,790px);min-height:560px;touch-action:pan-y;cursor:grab}
+#tree:active{cursor:grabbing}
+.scene-hint{text-align:center;margin-top:-8px;font-size:11px;letter-spacing:.16em;color:#c6b893}
+.panel{padding:16px 0;max-width:480px}
+.kicker{display:flex;align-items:center;gap:10px;color:#d8bd8a;font-size:10px;letter-spacing:.23em}
+.kicker:before{content:"";width:28px;height:1px;background:var(--gold)}
+h1{font:normal clamp(48px,6vw,82px)/.92 Georgia,serif;letter-spacing:-.06em;margin:20px 0 18px;color:#fff0d0}
+h1 em{display:block;color:var(--gold);font-weight:normal}
+.blessing{color:#d9ceb8;font-size:14px;line-height:2;margin:0 0 24px}
+.divider{height:1px;background:var(--line);margin:20px 0}
+.controls{display:grid;gap:16px}
+.control{display:grid;grid-template-columns:105px 1fr 42px;align-items:center;gap:12px;color:#d4c6a8;font-size:13px}
+.control input{width:100%;accent-color:var(--gold)}
+.control output{text-align:right;color:var(--gold2);font-variant-numeric:tabular-nums}
+.theme-title{font-size:12px;color:#dfc795;letter-spacing:.1em;margin:8px 0 12px}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.theme{border:1px solid #d6b97e75;background:#ffffff08;color:#ead9b5;border-radius:999px;padding:10px 12px;font-size:12px;transition:.2s}
+.theme:hover,.theme.active{background:#d7b87824;border-color:#f1d99e;box-shadow:0 0 16px #e4c18424}
+.actions{display:flex;gap:10px;margin-top:20px}
+.primary,.secondary{border-radius:999px;padding:12px 20px;font-size:13px}
+.primary{flex:1;background:linear-gradient(120deg,#e7c78c,#f4dfad);border:1px solid #f4dfad;color:#1b2b20;font-weight:700}
+.secondary{background:#ffffff08;border:1px solid #d7bd8b77;color:#f2dfb8}
+footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;color:#b8aa8d;font:10px Georgia,serif;letter-spacing:.12em}
+dialog{width:min(90vw,390px);border:1px solid #d7b878;border-radius:24px;background:linear-gradient(160deg,#1d3c2b,#0c1d15);color:#f5e8ce;padding:24px;text-align:center;box-shadow:0 25px 100px #000b}
+dialog::backdrop{background:#020906d9;backdrop-filter:blur(8px)}
+dialog img{height:min(55vh,440px);max-width:80%;object-fit:contain;filter:drop-shadow(0 0 18px #f5d18a99)}
+dialog h2{font:italic 34px Georgia,serif;margin:6px 0;color:var(--gold2)}
+dialog p{font-size:13px;line-height:1.9;color:#ddcfb2}
+dialog button{width:100%;margin-top:10px}
+@media(max-width:820px){
+ .page{padding:14px 18px 16px}
+ header{padding-bottom:12px}
+ .brand{font-size:30px}
+ .edition{font-size:8px;letter-spacing:.15em}
+ .layout{display:flex;flex-direction:column;gap:0;padding-top:8px}
+ .scene{width:100%}
+ #tree{height:clamp(490px,64svh,650px);min-height:490px}
+ .scene-hint{margin-top:-2px;font-size:10px}
+ .panel{width:100%;max-width:none;padding:20px 2px 24px}
+ h1{font-size:52px;margin:13px 0}
+ .blessing{font-size:13px;margin-bottom:18px}
+ .divider{margin:16px 0}
+ .themes{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .theme{padding:9px 4px;font-size:10px}
+ .control{grid-template-columns:86px 1fr 34px;font-size:12px}
+ footer{font-size:9px}
+}
+@media(max-width:390px){.page{padding-left:14px;padding-right:14px}.themes{grid-template-columns:repeat(2,1fr)}#tree{height:510px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="brand">JQking <span>✦</span></div>
+  <div class="edition">WINTER SOFT-BODY<br>CHRISTMAS EDITION</div>
+</header>
+<main class="layout">
+  <section class="scene" aria-label="JQking 对称圣诞树">
+    <canvas id="tree" aria-label="居中对称的圣诞树，挂有透明抠图人物装饰"></canvas>
+    <div class="scene-hint">拖动树体调整视角 · 点击人物查看祝福</div>
+  </section>
+  <section class="panel">
+    <div class="kicker">PINE SMOKE & CHAMPAGNE</div>
+    <h1>Merry <em>Christmas.</em></h1>
+    <p class="blessing">愿这个圣诞，JQking 陪你一起，<br>收获温暖、快乐与满满的心动。 ♡</p>
+    <div class="divider"></div>
+    <div class="controls">
+      <label class="control"><span>↔ Sway 摇摆</span><input id="sway" type="range" min="0" max="100" value="38"><output id="swayValue">38%</output></label>
+      <label class="control"><span>✦ Glow 光晕</span><input id="glow" type="range" min="0" max="100" value="78"><output id="glowValue">78%</output></label>
+    </div>
+    <div class="divider"></div>
+    <div class="theme-title">✧ 主题选择 / THEME</div>
+    <div class="themes">
+      <button class="theme active" data-theme="0">🎄 经典圣诞</button>
+      <button class="theme" data-theme="1">❄ 冰雪之夜</button>
+      <button class="theme" data-theme="2">✧ 暖金星光</button>
+      <button class="theme" data-theme="3">♡ 玫瑰金</button>
+    </div>
+    <div class="actions">
+      <button class="primary" id="openBlessing">收下圣诞祝福 ✦</button>
+      <button class="secondary" id="pause" aria-pressed="false">暂停动画</button>
+    </div>
+  </section>
+</main>
+<footer><span>JQKING WINTER ATELIER</span><span>✦ MADE WITH WARMTH ✦</span></footer>
+</div>
+<dialog id="gift">
+  <img src="assets/jqking-person.png" alt="JQking 全身人物透明抠图">
+  <h2>JQking</h2>
+  <p>愿你在新的一年里，<br>所遇皆温柔，所行皆坦途。<br>愿每一份喜欢，都有回应。 ♡</p>
+  <button class="primary" id="closeGift">收下祝福</button>
+</dialog>
+<script>
+(()=>{
+"use strict";
+const canvas=document.getElementById("tree"),ctx=canvas.getContext("2d");
+const person=new Image();person.src="assets/jqking-person.png";
+const gift=document.getElementById("gift");
+const palettes=[
+ {leaf:"#1c4a31",leaf2:"#2c6441",leaf3:"#3e7950",gold:"#e6c78e",light:"#fff0bd",bg:"#0e2519"},
+ {leaf:"#183d4b",leaf2:"#28596a",leaf3:"#47798a",gold:"#b8d5e0",light:"#effaff",bg:"#0b1d29"},
+ {leaf:"#24472e",leaf2:"#3b6540",leaf3:"#597b48",gold:"#f1ca78",light:"#fff0c2",bg:"#142316"},
+ {leaf:"#4a2b2d",leaf2:"#74464a",leaf3:"#94615e",gold:"#e7b69a",light:"#ffe1d0",bg:"#251619"}
+];
+const figures=[
+ {x:0,y:.18,w:.19,phase:0},
+ {x:-.34,y:.31,w:.17,phase:1.1},
+ {x:.34,y:.31,w:.17,phase:2.2},
+ {x:-.49,y:.50,w:.16,phase:3.1},
+ {x:.49,y:.50,w:.16,phase:4.0},
+ {x:-.29,y:.70,w:.16,phase:4.8},
+ {x:.29,y:.70,w:.16,phase:5.7}
+];
+let W=0,H=0,dpr=1,paused=false,theme=0,sway=38,glow=78,yaw=0,drag=null,hits=[];
+const rand=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const snow=Array.from({length:95},(_,i)=>({x:rand(i+4),y:rand(i+90),r:.5+rand(i+150)*1.5,s:.15+rand(i+230)*.55}));
+function resize(){
+ const r=canvas.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+new ResizeObserver(resize).observe(canvas);resize();
+function star(x,y,r,color,t){
+ ctx.save();ctx.translate(x,y);ctx.rotate(t*.13);ctx.shadowColor=color;ctx.shadowBlur=glow*.42;
+ ctx.fillStyle=color;ctx.beginPath();
+ for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}
+ ctx.closePath();ctx.fill();ctx.restore();
+}
+function branchTier(cx,top,width,height,p){
+ const grad=ctx.createLinearGradient(cx-width,top,cx+width,top+height);
+ grad.addColorStop(0,p.leaf);grad.addColorStop(.48,p.leaf3);grad.addColorStop(1,p.leaf2);
+ ctx.beginPath();ctx.moveTo(cx,top);
+ ctx.lineTo(cx+width*.48,top+height*.45);
+ ctx.quadraticCurveTo(cx+width*.66,top+height*.74,cx+width,top+height);
+ ctx.quadraticCurveTo(cx+width*.69,top+height*.94,cx+width*.34,top+height*.84);
+ ctx.lineTo(cx,top+height*.98);
+ ctx.lineTo(cx-width*.34,top+height*.84);
+ ctx.quadraticCurveTo(cx-width*.69,top+height*.94,cx-width,top+height);
+ ctx.quadraticCurveTo(cx-width*.66,top+height*.74,cx-width*.48,top+height*.45);
+ ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+ ctx.strokeStyle="#a7c08b22";ctx.lineWidth=1;ctx.stroke();
+}
+function drawPine(cx,top,base,maxW,p,t){
+ const treeH=base-top;
+ for(let i=0;i<6;i++){
+   const yy=top+i*treeH*.125;
+   const ww=maxW*(.23+i*.145);
+   branchTier(cx,yy,ww,treeH*.27,p);
+ }
+ // Central trunk and a few fine branch strokes
+ const trunk=ctx.createLinearGradient(cx-7,0,cx+7,0);trunk.addColorStop(0,"#593d25");trunk.addColorStop(.5,"#987044");trunk.addColorStop(1,"#50351f");
+ ctx.fillStyle=trunk;ctx.fillRect(cx-6,base-treeH*.13,12,treeH*.18);
+ for(let i=0;i<105;i++){
+   const y=top+rand(i+900)*treeH*.88,frac=(y-top)/treeH;
+   const half=maxW*(.18+frac*.78),side=rand(i+1200)<.5?-1:1;
+   const x=cx+side*rand(i+1400)*half;
+   ctx.strokeStyle=i%3===0?"#b6c98a35":"#0b291a66";ctx.lineWidth=.8;
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-side*(5+rand(i+1600)*15),y+4+rand(i+1800)*11);ctx.stroke();
+ }
+ // Light garland spirals around the straight tree
+ ctx.save();ctx.lineWidth=1.3;ctx.strokeStyle=p.gold+"a8";ctx.shadowColor=p.gold;ctx.shadowBlur=glow*.12;
+ ctx.beginPath();
+ for(let i=0;i<=240;i++){
+   const u=i/240,y=top+treeH*(.06+u*.86),half=maxW*(.12+u*.8);
+   const x=cx+Math.sin(u*Math.PI*11+t*.17)*half*.76;
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ }
+ ctx.stroke();ctx.restore();
+ for(let i=0;i<90;i++){
+   const u=rand(i+3000),y=top+treeH*(.07+u*.84),half=maxW*(.12+u*.8);
+   const x=cx+Math.sin(u*Math.PI*11+t*.17)*half*.76;
+   const r=1+rand(i+3200)*1.8;
+   ctx.save();ctx.globalAlpha=.5+.5*Math.sin(t*2+i)*.5;ctx.fillStyle=p.light;ctx.shadowColor=p.gold;ctx.shadowBlur=glow*.22;
+   ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();
+ }
+}
+function drawBaubles(cx,top,base,maxW,p,t){
+ const items=[
+  [-.54,.40,7], [.56,.42,8], [-.72,.62,6], [.72,.63,7],
+  [-.43,.80,8], [.44,.82,8], [0,.57,6], [0,.88,5]
+ ];
+ items.forEach((o,i)=>{
+  const y=top+(base-top)*o[1],x=cx+maxW*o[0]*(.25+o[1]*.78),r=o[2];
+  ctx.save();ctx.strokeStyle=p.gold;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y-r-11);ctx.lineTo(x,y-r);ctx.stroke();
+  const g=ctx.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r);g.addColorStop(0,p.light);g.addColorStop(.35,p.gold);g.addColorStop(1,"#8b6438");
+  ctx.fillStyle=g;ctx.shadowColor=p.gold;ctx.shadowBlur=glow*.12;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();
+ });
+}
+function drawFigures(cx,top,base,maxW,p,t){
+ hits=[];
+ if(!person.complete||!person.naturalWidth)return;
+ const aspect=person.naturalHeight/person.naturalWidth;
+ figures.forEach((f,i)=>{
+  const w=Math.min(W*.145,Math.max(42,maxW*f.w*1.25));
+  const h=w*aspect;
+  const anchorX=cx+f.x*maxW*Math.cos(yaw);
+  const anchorY=top+(base-top)*f.y;
+  const rot=Math.sin(t*1.05+f.phase)*sway*.00072;
+  const scale=.88+.12*Math.abs(Math.cos(yaw));
+  const x=anchorX,y=anchorY;
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(scale,scale);
+  // small hanging loop and fine gold chain
+  ctx.strokeStyle=p.gold;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(0,-2);ctx.stroke();
+  ctx.beginPath();ctx.arc(0,-14,3,0,Math.PI*2);ctx.stroke();
+  // transparent full-body figure with a warm cutout glow, no card or rectangular frame
+  ctx.shadowColor=p.light;ctx.shadowBlur=glow*.25;
+  ctx.drawImage(person,-w/2,0,w,h);
+  ctx.shadowBlur=0;ctx.restore();
+  hits.push({x,y:y+h*.47,w:w*1.35,h:h*1.1});
+ });
+}
+function drawSnow(t,p){
+ snow.forEach((s,i)=>{
+  const y=(s.y+t*(.018+s.s*.018))%1*H,x=(s.x+Math.sin(t*.35+i)*.012)*W;
+  ctx.globalAlpha=.18+s.s*.35;ctx.fillStyle=p.light;ctx.beginPath();ctx.arc(x,y,.5+s.r*.65,0,Math.PI*2);ctx.fill();
+ });ctx.globalAlpha=1;
+}
+function frame(ms){
+ const t=ms/1000,p=palettes[theme];
+ ctx.clearRect(0,0,W,H);drawSnow(t,p);
+ const cx=W/2,top=H*.075,base=H*.91,treeH=base-top,maxW=Math.min(W*.43,treeH*.34);
+ // soft ground glow and the centered, upright tree
+ const halo=ctx.createRadialGradient(cx,base*.72,2,cx,base*.72,maxW*1.6);
+ halo.addColorStop(0,p.gold+"27");halo.addColorStop(1,p.gold+"00");
+ ctx.fillStyle=halo;ctx.fillRect(cx-maxW*1.7,top,maxW*3.4,treeH);
+ drawPine(cx,top+18,base-10,maxW,p,t);
+ drawBaubles(cx,top+18,base-10,maxW,p,t);
+ // star is fixed on the vertical center axis
+ star(cx,top+5,Math.min(23,W*.065),p.light,t);
+ drawFigures(cx,top+18,base-10,maxW,p,t);
+ // tiny snowflake details
+ for(let i=0;i<8;i++){
+  const y=top+treeH*(.28+i*.082),x=cx+(i%2?1:-1)*maxW*(.2+(i%3)*.18);
+  ctx.save();ctx.translate(x,y);ctx.rotate(t*.08+i);ctx.strokeStyle=p.light+"bb";ctx.lineWidth=1;
+  for(let k=0;k<6;k++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,7);ctx.stroke()}ctx.restore();
+ }
+ if(!paused)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,dist:0};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-drag.x;drag.dist+=Math.abs(dx);yaw+=dx*.006;drag.x=e.clientX}});
+canvas.addEventListener("pointerup",e=>{
+ if(drag&&drag.dist<8){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(hits.some(h=>Math.abs(h.x-x)<h.w/2&&y>h.y-h.h/2&&y<h.y+h.h/2))gift.showModal();
+ }drag=null;
+});
+canvas.addEventListener("pointercancel",()=>drag=null);
+function bindRange(id,out,key){const el=document.getElementById(id),v=document.getElementById(out);el.addEventListener("input",()=>{window[key]=+el.value;v.value=el.value+"%";if(key==="sway")sway=+el.value;else glow=+el.value;});}
+bindRange("sway","swayValue","sway");bindRange("glow","glowValue","glow");
+document.querySelectorAll("[data-theme]").forEach(b=>b.addEventListener("click",()=>{
+ theme=+b.dataset.theme;document.querySelectorAll("[data-theme]").forEach(x=>x.classList.toggle("active",x===b));
+}));
+document.getElementById("pause").addEventListener("click",e=>{
+ paused=!paused;e.currentTarget.textContent=paused?"继续动画":"暂停动画";e.currentTarget.setAttribute("aria-pressed",String(paused));
+ if(!paused)requestAnimationFrame(frame);
+});
+document.getElementById("openBlessing").addEventListener("click",()=>gift.showModal());
+document.getElementById("closeGift").addEventListener("click",()=>gift.close());
+})();
+</script>
+</body>
+</html>
